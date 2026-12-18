@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --border: #e5e8ee;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #5b5bf0;
+  --accent-2: #9b5cf6;
+  --accent-3: #22c7e8;
+  --accent-soft: #eceeff;
+  --glass: rgb(255 255 255 / 0.66);
+  --glass-border: rgb(255 255 255 / 0.9);
+  --ease-spring: cubic-bezier(.34,1.4,.64,1);
+  --accent-fg: #ffffff;
+  --holiday: #16a34a;
+  --holiday-soft: #e8f6ed;
+  --client: #0891b2;
+  --client-soft: #e3f5f9;
+  --company: #9333ea;
+  --company-soft: #f3e8fd;
+  --pending: #d97706;
+  --pending-soft: #fdf1dc;
+  --danger: #dc2626;
+  --danger-soft: #fdeaea;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 1px 3px rgb(15 23 42 / 0.04);
+  --shadow-lg: 0 10px 30px rgb(15 23 42 / 0.12);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #121933;
+  --surface-2: #19213f;
+  --border: #243055;
+  --text: #e8ecf8;
+  --muted: #94a0c0;
+  --accent: #8b8dfb;
+  --accent-2: #b085fa;
+  --accent-3: #38d6f2;
+  --accent-soft: #232a60;
+  --glass: rgb(22 29 61 / 0.62);
+  --glass-border: rgb(120 136 220 / 0.22);
+  --accent-fg: #0b1020;
+  --holiday: #4ade80;
+  --holiday-soft: #12301f;
+  --client: #22d3ee;
+  --client-soft: #0e2f38;
+  --company: #c084fc;
+  --company-soft: #2a1a42;
+  --pending: #fbbf24;
+  --pending-soft: #3a2a0c;
+  --danger: #f87171;
+  --danger-soft: #3b1518;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 30px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accentsoft: var(--accent-soft);
+  --color-accentfg: var(--accent-fg);
+  --color-holiday: var(--holiday);
+  --color-holidaysoft: var(--holiday-soft);
+  --color-client: var(--client);
+  --color-clientsoft: var(--client-soft);
+  --color-company: var(--company);
+  --color-companysoft: var(--company-soft);
+  --color-pending: var(--pending);
+  --color-pendingsoft: var(--pending-soft);
+  --color-danger: var(--danger);
+  --color-dangersoft: var(--danger-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html, body { background: var(--bg); color: var(--text); }
+body { position: relative; }
+body { font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+* { transition-property: background-color, border-color, color, box-shadow, opacity, transform; transition-duration: 220ms; transition-timing-function: var(--ease-spring); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.skeleton { background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 37%, var(--surface-2) 63%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 8px; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+.pop { animation: pop 160ms ease-out; }
+dialog::backdrop { background: rgb(15 23 42 / 0.45); backdrop-filter: blur(2px); }
+
+@media print {
+  aside, nav, header, .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+  main { padding: 0 !important; }
+  .print-only { display: block !important; }
+  @page { size: A4 landscape; margin: 10mm; }
+}
+.print-only { display: none; }
+
+/* ---------- Liquid design layer ---------- */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 8px 32px rgb(70 70 160 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+.btn-liquid {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 6px 18px rgb(110 90 240 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.3);
+}
+.btn-liquid:hover:not(:disabled) { transform: translateY(-1px) scale(1.02); box-shadow: 0 10px 24px rgb(110 90 240 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.3); }
+button:active:not(:disabled) { transform: scale(0.96); }
+.text-gradient { background: linear-gradient(120deg, var(--accent), var(--accent-2) 55%, var(--accent-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.liquid-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.blob { position: absolute; width: 46vmax; height: 46vmax; filter: blur(70px); opacity: .55; animation: morph 18s ease-in-out infinite alternate, drift 26s ease-in-out infinite alternate; }
+.blob.b1 { background: radial-gradient(circle at 30% 30%, var(--accent), transparent 65%); top: -18vmax; left: -12vmax; }
+.blob.b2 { background: radial-gradient(circle at 60% 40%, var(--accent-3), transparent 65%); top: 10vmax; right: -16vmax; animation-delay: -6s; opacity: .42; }
+.blob.b3 { background: radial-gradient(circle at 50% 50%, var(--accent-2), transparent 65%); bottom: -22vmax; left: 25vw; animation-delay: -12s; opacity: .4; }
+[data-theme="dark"] .blob { opacity: .28; }
+@keyframes morph { 0% { border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%; } 50% { border-radius: 63% 37% 45% 55% / 55% 60% 40% 45%; } 100% { border-radius: 38% 62% 52% 48% / 62% 38% 62% 38%; } }
+@keyframes drift { 0% { transform: translate(0,0) rotate(0deg); } 100% { transform: translate(6vmax, 5vmax) rotate(40deg); } }
+
+.wave { position: absolute; inset-inline: 0; bottom: 0; height: 64px; width: 200%; opacity: .5; animation: waveflow 14s linear infinite; }
+.wave.w2 { opacity: .3; animation-duration: 22s; animation-direction: reverse; bottom: -4px; }
+@keyframes waveflow { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.seg-thumb { transition: transform 420ms var(--ease-spring); }
+.nav-pill { transition: background-color 260ms, color 260ms, transform 320ms var(--ease-spring); }
+.nav-pill:hover { transform: translateX(3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .wave, .skeleton, .pop { animation: none !important; }
+  * { transition-duration: 1ms !important; }
+}
+@media print { .liquid-bg { display: none !important; } .glass { background: #fff !important; backdrop-filter: none; box-shadow: none; } }
